@@ -1,0 +1,1004 @@
+{
+  "entities": {
+    "UserProfileDoc": {
+      "title": "UserProfileDoc",
+      "description": "Authenticated user's private profile containing PII (email) and customizable community identity.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "handle": {
+          "type": "string",
+          "pattern": "^@[a-z0-9_.-]{2,30}$",
+          "maxLength": 32
+        },
+        "handleKey": {
+          "type": "string",
+          "pattern": "^[a-z0-9_.-]{2,30}$",
+          "maxLength": 30
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "avatarId": {
+          "type": "string",
+          "enum": ["zander", "animelover", "kuro", "sakura"]
+        },
+        "avatarImageUrl": {
+          "type": "string",
+          "maxLength": 45000
+        },
+        "favoriteAnime": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "favoriteGenre": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "handleLastChangedAtMs": {
+          "type": "number"
+        },
+        "onboardingCompleted": {
+          "type": "boolean"
+        },
+        "verifiedTier": {
+          "type": "string",
+          "enum": ["none", "diamond", "emerald", "ruby", "creator", "verified"]
+        },
+        "verificationPostIds": {
+          "type": "array"
+        },
+        "joinedLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "termsAcceptedVersion": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "termsAcceptedAtMs": {
+          "type": "number"
+        },
+        "pinnedPostId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "name",
+        "handle",
+        "handleKey",
+        "bio",
+        "avatarId",
+        "handleLastChangedAtMs",
+        "onboardingCompleted",
+        "verifiedTier",
+        "joinedLabel",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UsernameReservation": {
+      "title": "UsernameReservation",
+      "description": "Unique username lock mapping normalized handleKey to owning user UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "handle": {
+          "type": "string",
+          "pattern": "^@[a-z0-9_.-]{2,30}$",
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "handle", "createdAt"]
+    },
+    "CommunityPostDoc": {
+      "title": "CommunityPostDoc",
+      "description": "Public anime/manga community post published by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "author": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "handle": {
+          "type": "string",
+          "pattern": "^@[a-z0-9_.-]{2,30}$",
+          "maxLength": 32
+        },
+        "avatarId": {
+          "type": "string",
+          "enum": ["zander", "animelover", "kuro", "sakura"]
+        },
+        "avatarImageUrl": {
+          "type": "string",
+          "maxLength": 45000
+        },
+        "authorVerifiedTier": {
+          "type": "string",
+          "enum": ["none", "diamond", "emerald", "ruby", "creator", "verified"]
+        },
+        "postFormat": {
+          "type": "string",
+          "enum": ["instagram", "thread"]
+        },
+        "content": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000
+        },
+        "hashtags": {
+          "type": "array"
+        },
+        "imageUrls": {
+          "type": "array"
+        },
+        "videoUrl": {
+          "type": "string",
+          "maxLength": 750000
+        },
+        "threadItems": {
+          "type": "array"
+        },
+        "likesCount": {
+          "type": "number"
+        },
+        "reactionsCount": {
+          "type": "number"
+        },
+        "reactionCounts": {
+          "type": "object"
+        },
+        "sharesCount": {
+          "type": "number"
+        },
+        "bookmarksCount": {
+          "type": "number"
+        },
+        "reachCount": {
+          "type": "number"
+        },
+        "quotedPost": {
+          "type": "object"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"]
+        },
+        "postType": {
+          "type": "string",
+          "enum": ["discussion", "review", "theory", "question", "news", "art"]
+        },
+        "imageAlts": {
+          "type": "array"
+        },
+        "spoiler": {
+          "type": "object"
+        },
+        "poll": {
+          "type": "object"
+        },
+        "commentPolicy": {
+          "type": "string",
+          "enum": ["everyone", "followers", "disabled"]
+        },
+        "pinnedCommentId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "relatedPostIds": {
+          "type": "array"
+        },
+        "editedAtMs": {
+          "type": "number"
+        },
+        "editHistory": {
+          "type": "array"
+        },
+        "linkedMangaId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAtMs": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "authorId",
+        "author",
+        "handle",
+        "avatarId",
+        "content",
+        "hashtags",
+        "imageUrls",
+        "likesCount",
+        "reactionsCount",
+        "visibility",
+        "createdAtMs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PostCommentDoc": {
+      "title": "PostCommentDoc",
+      "description": "Comment or multimedia reply under a community post.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "author": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "handle": {
+          "type": "string",
+          "pattern": "^@[a-z0-9_.-]{2,30}$",
+          "maxLength": 32
+        },
+        "avatarId": {
+          "type": "string",
+          "enum": ["zander", "animelover", "kuro", "sakura"]
+        },
+        "avatarImageUrl": {
+          "type": "string",
+          "maxLength": 45000
+        },
+        "authorVerifiedTier": {
+          "type": "string",
+          "enum": ["none", "diamond", "emerald", "ruby", "creator", "verified"]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "imageUrls": {
+          "type": "array"
+        },
+        "parentCommentId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "replyToHandle": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "mentions": {
+          "type": "array"
+        },
+        "likesCount": {
+          "type": "number"
+        },
+        "reactionCounts": {
+          "type": "object"
+        },
+        "editedAtMs": {
+          "type": "number"
+        },
+        "createdAtMs": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "authorId",
+        "author",
+        "handle",
+        "avatarId",
+        "text",
+        "createdAtMs",
+        "createdAt"
+      ]
+    },
+    "UserLibraryDoc": {
+      "title": "UserLibraryDoc",
+      "description": "Private manga reading tracker and notes owned by a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "author": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "genre": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "hashtags": {
+          "type": "array"
+        },
+        "chapterLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "currentPage": {
+          "type": "number"
+        },
+        "totalPages": {
+          "type": "number"
+        },
+        "favorite": {
+          "type": "boolean"
+        },
+        "synopsis": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "accentColor": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "pageNotes": {
+          "type": "object"
+        },
+        "coverImageUrl": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "pages": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "author",
+        "genre",
+        "hashtags",
+        "chapterLabel",
+        "currentPage",
+        "totalPages",
+        "favorite",
+        "synopsis",
+        "accentColor",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPreferencesDoc": {
+      "title": "UserPreferencesDoc",
+      "description": "User's private feed interests, followed handles, muted handles, and tag affinities.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "interests": {
+          "type": "array"
+        },
+        "followedHandles": {
+          "type": "array"
+        },
+        "mutedHandles": {
+          "type": "array"
+        },
+        "hiddenPostIds": {
+          "type": "array"
+        },
+        "tagAffinities": {
+          "type": "object"
+        },
+        "savedCollections": {
+          "type": "array"
+        },
+        "savedPostCollections": {
+          "type": "object"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "interests",
+        "followedHandles",
+        "mutedHandles",
+        "hiddenPostIds",
+        "tagAffinities",
+        "updatedAt"
+      ]
+    },
+    "ReactionDoc": {
+      "title": "ReactionDoc",
+      "description": "Single primary reaction by a verified user on a post or comment.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "userHandle": { "type": "string", "pattern": "^@[a-z0-9_.-]{2,30}$", "maxLength": 32 },
+        "avatarId": { "type": "string", "enum": ["zander", "animelover", "kuro", "sakura"] },
+        "avatarImageUrl": { "type": "string", "maxLength": 45000 },
+        "reaction": {
+          "type": "string",
+          "enum": ["like", "epic", "funny", "surprised", "sad", "insightful"]
+        },
+        "createdAtMs": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "userHandle", "avatarId", "reaction", "createdAtMs", "updatedAt"]
+    },
+    "PollVoteDoc": {
+      "title": "PollVoteDoc",
+      "description": "Per-user vote on an in-post poll.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "optionId": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "updatedAtMs": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "optionId", "updatedAtMs", "updatedAt"]
+    },
+    "PostDraftDoc": {
+      "title": "PostDraftDoc",
+      "description": "Owner-private post draft or scheduled post waiting to be published.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "status": { "type": "string", "enum": ["draft", "scheduled"] },
+        "content": { "type": "string", "maxLength": 1000 },
+        "postType": { "type": "string", "enum": ["discussion", "review", "theory", "question", "news", "art"] },
+        "imageUrls": { "type": "array" },
+        "imageAlts": { "type": "array" },
+        "spoiler": { "type": "object" },
+        "poll": { "type": "object" },
+        "commentPolicy": { "type": "string", "enum": ["everyone", "followers", "disabled"] },
+        "linkedMangaId": { "type": "string", "maxLength": 128 },
+        "relatedPostIds": { "type": "array" },
+        "scheduledForMs": { "type": "number" },
+        "updatedAtMs": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "status", "content", "postType", "imageUrls", "imageAlts", "commentPolicy", "updatedAtMs", "updatedAt"]
+    },
+    "ActivityItemDoc": {
+      "title": "ActivityItemDoc",
+      "description": "Social interaction activity notification delivered to a user's activity inbox without PII.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "actorHandle": { "type": "string", "pattern": "^@[a-z0-9_.-]{2,30}$", "maxLength": 32 },
+        "actorAvatarId": { "type": "string", "enum": ["zander", "animelover", "kuro", "sakura"] },
+        "actorAvatarImageUrl": { "type": "string", "maxLength": 45000 },
+        "type": {
+          "type": "string",
+          "enum": ["like", "reaction", "comment", "reply", "mention", "share", "save", "release"]
+        },
+        "reactionType": {
+          "type": "string",
+          "enum": ["like", "epic", "funny", "surprised", "sad", "insightful"]
+        },
+        "targetPostId": { "type": "string", "maxLength": 128 },
+        "targetCommentId": { "type": "string", "maxLength": 128 },
+        "previewText": { "type": "string", "maxLength": 160 },
+        "read": { "type": "boolean" },
+        "createdAtMs": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "actorUid",
+        "actorName",
+        "actorHandle",
+        "actorAvatarId",
+        "type",
+        "read",
+        "createdAtMs",
+        "createdAt"
+      ]
+    },
+    "UserVerificationDoc": {
+      "title": "UserVerificationDoc",
+      "description": "Public verification badge assignment for a user (diamond earned by community users, emerald/ruby granted personally by creator, gold creator for owner).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "handle": {
+          "type": "string",
+          "pattern": "^@[a-z0-9_.-]{2,30}$",
+          "maxLength": 32
+        },
+        "verifiedTier": {
+          "type": "string",
+          "enum": ["none", "diamond", "emerald", "ruby", "creator"]
+        },
+        "badgeLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "proofPostIds": {
+          "type": "array"
+        },
+        "grantedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "handle", "verifiedTier", "updatedAt"]
+    },
+    "ModerationReportDoc": {
+      "title": "ModerationReportDoc",
+      "description": "Independent SDM report submitted by a verified user; never triggers an automatic sanction.",
+      "type": "object",
+      "properties": {
+        "caseCode": { "type": "string", "minLength": 5, "maxLength": 24 },
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reporterHandle": { "type": "string", "pattern": "^@[a-z0-9_.-]{2,30}$", "maxLength": 32 },
+        "targetType": { "type": "string", "enum": ["post", "comment", "user"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "postId": { "type": "string", "maxLength": 128 },
+        "commentId": { "type": "string", "maxLength": 128 },
+        "targetUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "targetAuthorName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "targetHandle": { "type": "string", "pattern": "^@[a-z0-9_.-]{2,30}$", "maxLength": 32 },
+        "targetVerifiedTier": {
+          "type": "string",
+          "enum": ["none", "diamond", "emerald", "ruby", "creator", "verified"]
+        },
+        "targetPreview": { "type": "string", "minLength": 1, "maxLength": 280 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "harassment",
+            "impersonation",
+            "inappropriate",
+            "discrimination",
+            "spam",
+            "fraud",
+            "ip",
+            "threats",
+            "privacy",
+            "other"
+          ]
+        },
+        "priority": { "type": "string", "enum": ["low", "medium", "high", "urgent"] },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "reviewing", "needs_info", "resolved", "rejected"]
+        },
+        "description": { "type": "string", "minLength": 10, "maxLength": 1000 },
+        "evidenceNote": { "type": "string", "maxLength": 400 },
+        "duplicateCount": { "type": "number" },
+        "flaggedAbuse": { "type": "boolean" },
+        "assignedModeratorId": { "type": "string", "maxLength": 128 },
+        "assignedModeratorHandle": { "type": "string", "maxLength": 32 },
+        "infoRequestMessage": { "type": "string", "maxLength": 400 },
+        "additionalInfoResponse": { "type": "string", "maxLength": 600 },
+        "decisionMeasure": {
+          "type": "string",
+          "enum": [
+            "none",
+            "warning",
+            "content_removal",
+            "temp_restriction",
+            "temp_suspension",
+            "perm_suspension"
+          ]
+        },
+        "decisionNote": { "type": "string", "maxLength": 600 },
+        "publicResolutionSummary": { "type": "string", "maxLength": 300 },
+        "createdAtMs": { "type": "number" },
+        "updatedAtMs": { "type": "number" },
+        "resolvedAtMs": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "caseCode",
+        "reporterId",
+        "reporterHandle",
+        "targetType",
+        "targetId",
+        "targetUid",
+        "targetAuthorName",
+        "targetHandle",
+        "targetVerifiedTier",
+        "targetPreview",
+        "category",
+        "priority",
+        "status",
+        "description",
+        "duplicateCount",
+        "createdAtMs",
+        "updatedAtMs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ModerationReportLockDoc": {
+      "title": "ModerationReportLockDoc",
+      "description": "Deterministic duplicate-prevention lock (reporterUid_targetType_targetId).",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "targetType": { "type": "string", "enum": ["post", "comment", "user"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "reportId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reportId", "createdAt"]
+    },
+    "DisciplinarySanctionDoc": {
+      "title": "DisciplinarySanctionDoc",
+      "description": "Proportional disciplinary measure issued by an authorized moderator.",
+      "type": "object",
+      "properties": {
+        "reportId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "caseCode": { "type": "string", "minLength": 5, "maxLength": 24 },
+        "targetUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "targetHandle": { "type": "string", "pattern": "^@[a-z0-9_.-]{2,30}$", "maxLength": 32 },
+        "targetVerifiedTier": {
+          "type": "string",
+          "enum": ["none", "diamond", "emerald", "ruby", "creator", "verified"]
+        },
+        "measure": {
+          "type": "string",
+          "enum": [
+            "warning",
+            "content_removal",
+            "temp_restriction",
+            "temp_suspension",
+            "perm_suspension"
+          ]
+        },
+        "reason": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "harassment",
+            "impersonation",
+            "inappropriate",
+            "discrimination",
+            "spam",
+            "fraud",
+            "ip",
+            "threats",
+            "privacy",
+            "other"
+          ]
+        },
+        "moderatorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "moderatorHandle": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["active", "expired", "overturned"] },
+        "durationHours": { "type": "number" },
+        "expiresAtMs": { "type": "number" },
+        "createdAtMs": { "type": "number" },
+        "overturnedAtMs": { "type": "number" },
+        "overturnedByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "reportId",
+        "caseCode",
+        "targetUid",
+        "targetHandle",
+        "targetVerifiedTier",
+        "measure",
+        "reason",
+        "category",
+        "moderatorUid",
+        "moderatorHandle",
+        "status",
+        "createdAtMs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ModerationAppealDoc": {
+      "title": "ModerationAppealDoc",
+      "description": "User appeal against an issued disciplinary sanction (one per sanction).",
+      "type": "object",
+      "properties": {
+        "sanctionId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reportId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "caseCode": { "type": "string", "minLength": 5, "maxLength": 24 },
+        "appellantId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "appellantHandle": { "type": "string", "pattern": "^@[a-z0-9_.-]{2,30}$", "maxLength": 32 },
+        "sanctionMeasure": {
+          "type": "string",
+          "enum": [
+            "warning",
+            "content_removal",
+            "temp_restriction",
+            "temp_suspension",
+            "perm_suspension"
+          ]
+        },
+        "originalModeratorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reason": { "type": "string", "minLength": 15, "maxLength": 1000 },
+        "additionalInfo": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["pending", "reviewing", "approved", "rejected"] },
+        "reviewerUid": { "type": "string", "maxLength": 128 },
+        "reviewerHandle": { "type": "string", "maxLength": 32 },
+        "resolutionNote": { "type": "string", "maxLength": 600 },
+        "createdAtMs": { "type": "number" },
+        "resolvedAtMs": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "sanctionId",
+        "reportId",
+        "caseCode",
+        "appellantId",
+        "appellantHandle",
+        "sanctionMeasure",
+        "originalModeratorUid",
+        "reason",
+        "status",
+        "createdAtMs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ModerationAuditDoc": {
+      "title": "ModerationAuditDoc",
+      "description": "Immutable traceability log of moderator actions and appeal decisions.",
+      "type": "object",
+      "properties": {
+        "reportId": { "type": "string", "maxLength": 128 },
+        "appealId": { "type": "string", "maxLength": 128 },
+        "sanctionId": { "type": "string", "maxLength": 128 },
+        "caseCode": { "type": "string", "minLength": 5, "maxLength": 24 },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorHandle": { "type": "string", "maxLength": 32 },
+        "actionType": {
+          "type": "string",
+          "enum": [
+            "status_change",
+            "sanction_applied",
+            "content_removed",
+            "appeal_resolved",
+            "abuse_flagged"
+          ]
+        },
+        "measure": {
+          "type": "string",
+          "enum": [
+            "none",
+            "warning",
+            "content_removal",
+            "temp_restriction",
+            "temp_suspension",
+            "perm_suspension"
+          ]
+        },
+        "summary": { "type": "string", "minLength": 3, "maxLength": 400 },
+        "targetHandle": { "type": "string", "maxLength": 32 },
+        "createdAtMs": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "caseCode",
+        "actorUid",
+        "actorHandle",
+        "actionType",
+        "summary",
+        "targetHandle",
+        "createdAtMs",
+        "createdAt"
+      ]
+    },
+    "PublicProfileDoc": {
+      "title": "PublicProfileDoc",
+      "description": "Public community-facing profile document without email PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "handle": { "type": "string", "pattern": "^@[a-z0-9_.-]{2,30}$", "maxLength": 32 },
+        "handleKey": { "type": "string", "pattern": "^[a-z0-9_.-]{2,30}$", "maxLength": 30 },
+        "bio": { "type": "string", "maxLength": 300 },
+        "avatarId": { "type": "string", "enum": ["zander", "animelover", "kuro", "sakura"] },
+        "avatarImageUrl": { "type": "string", "maxLength": 45000 },
+        "favoriteAnime": { "type": "string", "maxLength": 80 },
+        "favoriteGenre": { "type": "string", "maxLength": 40 },
+        "verifiedTier": { "type": "string", "enum": ["none", "diamond", "emerald", "ruby", "creator", "verified"] },
+        "pinnedPostId": { "type": "string", "maxLength": 128 },
+        "joinedLabel": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "name",
+        "handle",
+        "handleKey",
+        "bio",
+        "avatarId",
+        "verifiedTier",
+        "joinedLabel",
+        "updatedAt"
+      ]
+    },
+    "ModeratorRoleDoc": {
+      "title": "ModeratorRoleDoc",
+      "description": "Delegated SDM moderator role appointed by the creator without email PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "handle": { "type": "string", "pattern": "^@[a-z0-9_.-]{2,30}$", "maxLength": 32 },
+        "handleKey": { "type": "string", "pattern": "^[a-z0-9_.-]{2,30}$", "maxLength": 30 },
+        "active": { "type": "boolean" },
+        "role": { "type": "string", "enum": ["moderator"] },
+        "grantedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "handle",
+        "handleKey",
+        "active",
+        "role",
+        "grantedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfileDoc" },
+      "description": "Owner-only private user profile document containing email and customization fields."
+    },
+    "/publicProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfileDoc" },
+      "description": "Non-PII public community profile document readable by authenticated members via get."
+    },
+    "/moderators/{moderatorUid}": {
+      "schema": { "$ref": "#/entities/ModeratorRoleDoc" },
+      "description": "Delegated SDM moderators managed exclusively by enzojavierramirezsosa@gmail.com."
+    },
+    "/verifications/{userId}": {
+      "schema": { "$ref": "#/entities/UserVerificationDoc" },
+      "description": "Verification badge status per user without PII; emerald and ruby can only be granted by enzojavierramirezsosa@gmail.com."
+    },
+    "/usernames/{handleKey}": {
+      "schema": { "$ref": "#/entities/UsernameReservation" },
+      "description": "Unique handle reservation documents ensuring no two users share a username and protecting zanderhub/zanderdev/zander exclusively for enzojavierramirezsosa@gmail.com."
+    },
+    "/users/{userId}/library/{mangaId}": {
+      "schema": { "$ref": "#/entities/UserLibraryDoc" },
+      "description": "User's private manga reading library."
+    },
+    "/users/{userId}/preferences/{prefId}": {
+      "schema": { "$ref": "#/entities/UserPreferencesDoc" },
+      "description": "User's private feed personalization preferences and saved collections."
+    },
+    "/users/{userId}/activity/{activityId}": {
+      "schema": { "$ref": "#/entities/ActivityItemDoc" },
+      "description": "User's personal social interaction activity notifications."
+    },
+    "/users/{userId}/drafts/{draftId}": {
+      "schema": { "$ref": "#/entities/PostDraftDoc" },
+      "description": "Owner-private post drafts and scheduled posts."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/CommunityPostDoc" },
+      "description": "Community posts published by authenticated users."
+    },
+    "/posts/{postId}/reactions/{userId}": {
+      "schema": { "$ref": "#/entities/ReactionDoc" },
+      "description": "Per-user primary reaction on a post."
+    },
+    "/posts/{postId}/pollVotes/{userId}": {
+      "schema": { "$ref": "#/entities/PollVoteDoc" },
+      "description": "Per-user vote on a post poll."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostCommentDoc" },
+      "description": "Comments and multimedia replies nested under community posts."
+    },
+    "/posts/{postId}/comments/{commentId}/reactions/{userId}": {
+      "schema": { "$ref": "#/entities/ReactionDoc" },
+      "description": "Per-user primary reaction on a comment."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ModerationReportDoc" },
+      "description": "SDM reports visible to their submitting reporter or authorized moderator."
+    },
+    "/reportLocks/{lockId}": {
+      "schema": { "$ref": "#/entities/ModerationReportLockDoc" },
+      "description": "Atomic duplicate-report lock keyed by reporterId_targetType_targetId."
+    },
+    "/sanctions/{sanctionId}": {
+      "schema": { "$ref": "#/entities/DisciplinarySanctionDoc" },
+      "description": "Disciplinary measures visible to affected user or authorized moderator."
+    },
+    "/appeals/{appealId}": {
+      "schema": { "$ref": "#/entities/ModerationAppealDoc" },
+      "description": "Sanction appeals visible to the appellant or authorized moderator."
+    },
+    "/moderationAudit/{auditId}": {
+      "schema": { "$ref": "#/entities/ModerationAuditDoc" },
+      "description": "Immutable moderation audit trail accessible only to authorized moderators."
+    }
+  }
+}
